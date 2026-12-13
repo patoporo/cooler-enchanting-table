@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "cooler_enchanting_table",
+  "version": "${version}",
+  "name": "CET - Cooler Enchanting Table",
+  "description": "Store and display items in your enchanting table!",
+  "authors": ["patoporo"],
+  "contact": {
+    "github": "https://github.com/patoporo/cooler-enchanting-table/issues"
+  },
+  "license": "GPL-2.0-or-later",
+  "icon": "assets/cet/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "patoporo.patoporo.cet.client.CoolerEnchantingTableClient"
+    ],
+    "main": [
+      "patoporo.patoporo.cet.CoolerEnchantingTable"
+    ]
+  },
+  "mixins": [
+    "cooler_enchanting_table.mixins.json"
+  ],
+  "accessWidener": "cet.classtweaker",
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
