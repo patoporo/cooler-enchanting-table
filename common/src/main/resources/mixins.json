@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "patoporo.patoporo.cet.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "EnchantingTableBlockEntityMixin",
+    "EnchantmentMenuAccessor",
+    "EnchantmentMenuMixin",
+    "EnchantTableMixin"
+  ],
+  "client": [
+    "client.EnchantTableRendererMixin",
+    "client.EnchantTableRenderStateMixin"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
+
