@@ -10,6 +10,7 @@ import net.minecraft.world.level.LightLayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import patoporo.patoporo.cet.util.EnchantTableRenderStateDuck;
+import patoporo.patoporo.cet.workers.ModelWorker;
 
 @Mixin(EnchantTableRenderState.class)
 public class EnchantTableRenderStateMixin implements EnchantTableRenderStateDuck {
@@ -19,6 +20,8 @@ public class EnchantTableRenderStateMixin implements EnchantTableRenderStateDuck
     private ItemStack cet$item;
     @Unique
     private int cet$light;
+    @Unique
+    private ModelWorker cet$worker;
 
 
     public void setCet$rotation(Float cet$rotation) {
