@@ -12,16 +12,7 @@ public class EnchantmentMenuCreator {
 
     public static EnchantmentMenu create(int containerId, Inventory inventory,
                                          ContainerLevelAccess access, Container container) {
-        TEMP.set(container);
 
-        try {
-            return new CustomEnchantingMenu(containerId, inventory, access, container);
-        } finally {
-            TEMP.remove();
-        }
-    }
-
-    public static Container getContainer() {
-        return TEMP.get();
+        return new CustomEnchantingMenu(containerId, inventory, access, container);
     }
 }

@@ -7,8 +7,6 @@ import net.minecraft.world.inventory.EnchantmentMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import patoporo.patoporo.cet.Constants;
-import patoporo.patoporo.cet.mixin.EnchantmentMenuAccessor;
 import patoporo.patoporo.cet.util.ImplementedContainer;
 
 public class CustomEnchantingMenu extends EnchantmentMenu {
@@ -37,7 +35,6 @@ public class CustomEnchantingMenu extends EnchantmentMenu {
             }
         });
         this.addStandardInventorySlots(inventory, 8, 84);
-        Constants.LOG.info("active");
         if (!table.isEmpty()){
             slotsChanged(table);
         }
