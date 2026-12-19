@@ -7,16 +7,16 @@ import net.minecraft.client.renderer.blockentity.state.EnchantTableRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.world.Container;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import patoporo.patoporo.cet.Constants;
 import patoporo.patoporo.cet.util.EnchantTableRenderStateDuck;
-import patoporo.patoporo.cet.workers.WorkerRegistry;
+import patoporo.patoporo.client.workers.WorkerRegistry;
+import patoporo.patoporo.client.workers.context.RenderContext;
 
 
 @Mixin(EnchantTableRenderer.class)
@@ -28,17 +28,19 @@ public class EnchantTableRendererMixin {
         at = @At(value = "TAIL"))
     private void saveItem(EnchantingTableBlockEntity blockEntity, EnchantTableRenderState state, float partialTicks, Vec3 cameraPosition, ModelFeatureRenderer.CrumblingOverlay breakProgress, CallbackInfo ci){
         EnchantTableRenderStateDuck duck = (EnchantTableRenderStateDuck) (Object) state;
+        var context = new RenderContext(blockEntity, partialTicks, cameraPosition, breakProgress);
 
         boolean serverHasCET = ((Object) blockEntity instanceof Container);
         if (!serverHasCET){
-            duck.cet$setItem(new ItemStack(Items.BOOK));
+            context.setItem(Constants.BOOK_STACK);
             return;
         }
 
+        duck.cet$setRenderContext(context);
         var worker =  WorkerRegistry.getWorker(state, blockEntity); // WorkerRegistry.SIMPLE_ITEM_WORKER;
         if (worker != null) {
 
-            worker.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
+            worker.extractRenderState(state);
         }
 
     }
