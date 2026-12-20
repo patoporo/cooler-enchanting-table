@@ -1,7 +1,6 @@
-package patoporo.patoporo.client.workers;
+package patoporo.patoporo.cet.client.render.workers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.state.EnchantTableRenderState;
@@ -10,6 +9,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
 import patoporo.patoporo.cet.util.EnchantTableRenderStateDuck;
+import patoporo.patoporo.cet.client.render.workers.util.PoseManipulator;
 
 public class SimpleItemWorker extends ModelWorker {
     @Override
@@ -26,11 +26,8 @@ public class SimpleItemWorker extends ModelWorker {
         Minecraft.getInstance().getItemModelResolver().updateForTopItem(
                 itemState, context.getItem(), ItemDisplayContext.GUI, null, null, 0
         );
-        poseStack.pushPose();
-        poseStack.translate(0.5f, 1.15f, 0.5f);
-        poseStack.scale(0.5f, 0.6f, 0.5f);
 
-        poseStack.rotate(Axis.YP, -context.getRotation());
+        PoseManipulator.rotateHorizontal(poseStack, -context.getRotation(), 0.5f, 0.6f, 0.5f);
 
         itemState.submit(
                 poseStack, submitNodeCollector, context.getLight(), OverlayTexture.NO_OVERLAY, context.getColor()

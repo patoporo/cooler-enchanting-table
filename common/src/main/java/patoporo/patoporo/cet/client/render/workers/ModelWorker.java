@@ -1,4 +1,4 @@
-package patoporo.patoporo.client.workers;
+package patoporo.patoporo.cet.client.render.workers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.blockentity.state.EnchantTableRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import patoporo.patoporo.cet.util.EnchantTableRenderStateDuck;
 import patoporo.patoporo.cet.util.ImplementedContainer;
-import patoporo.patoporo.client.workers.context.RenderContext;
+import patoporo.patoporo.cet.client.render.workers.context.RenderContext;
 
 public abstract class ModelWorker {
 
@@ -16,7 +16,6 @@ public abstract class ModelWorker {
         var blockEntity = context.blockEntity;
         var cameraPosition = context.cameraPosition;
 
-        context.setItem(((ImplementedContainer) (Object) blockEntity).getItem(0));
 
         if (blockEntity.getLevel() == null) {
             return;

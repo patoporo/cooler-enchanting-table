@@ -1,6 +1,6 @@
 package patoporo.patoporo.cet.util;
 
-import patoporo.patoporo.client.workers.context.RenderContext;
+import patoporo.patoporo.cet.client.render.workers.context.RenderContext;
 
 public interface EnchantTableRenderStateDuck {
 

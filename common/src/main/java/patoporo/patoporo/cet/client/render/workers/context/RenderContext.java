@@ -1,5 +1,6 @@
-package patoporo.patoporo.client.workers.context;
+package patoporo.patoporo.cet.client.render.workers.context;
 
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.LightCoordsUtil;
@@ -9,11 +10,13 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 public class RenderContext {
     private ItemStack item;
     private float rotation;
     private int light;
+    public @Nullable EntityRenderState entityRenderState;
 
     public final EnchantingTableBlockEntity blockEntity;
     public final float partialTicks;

@@ -4,7 +4,7 @@ import net.minecraft.client.renderer.blockentity.state.EnchantTableRenderState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import patoporo.patoporo.cet.util.EnchantTableRenderStateDuck;
-import patoporo.patoporo.client.workers.context.RenderContext;
+import patoporo.patoporo.cet.client.render.workers.context.RenderContext;
 
 @Mixin(EnchantTableRenderState.class)
 public class EnchantTableRenderStateMixin implements EnchantTableRenderStateDuck {
