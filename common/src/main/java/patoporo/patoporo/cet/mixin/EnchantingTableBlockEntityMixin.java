@@ -2,6 +2,7 @@ package patoporo.patoporo.cet.mixin;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -48,7 +49,7 @@ public abstract class EnchantingTableBlockEntityMixin extends BlockEntity implem
 
 
     @Override
-    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }
 

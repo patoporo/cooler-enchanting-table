@@ -18,7 +18,7 @@ public class CustomEnchantingMenu extends EnchantmentMenu {
         ((ImplementedContainer) table).setCet$changeFunction(
                 () -> {this.slotsChanged(table);});
 
-        this.addSlot(new Slot(table, 0, 15, 47, Slot.Section.INPUT) {
+        this.addSlot(new Slot(table, 0, 15, 47) {
             public int getMaxStackSize() {
                 return 1;
             }
@@ -29,7 +29,7 @@ public class CustomEnchantingMenu extends EnchantmentMenu {
             }
         });
 
-        this.addSlot(new Slot(table, 1, 35, 47, Slot.Section.SECOND_INPUT) {
+        this.addSlot(new Slot(table, 1, 35, 47) {
             public boolean mayPlace(final ItemStack itemStack) {
                 return itemStack.is(Items.LAPIS_LAZULI);
             }
