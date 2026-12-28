@@ -6,8 +6,25 @@ dependencies {
     minecraft("com.mojang:minecraft:${minecraft_version}")
     implementation("net.fabricmc:fabric-loader:${fabric_loader_version}")
     implementation("net.fabricmc.fabric-api:fabric-api:${fabric_version}")
+    implementation "dev.isxander:yet-another-config-lib:${project.yacl_version_fabric}"
+    implementation("com.terraformersmc:modmenu:${project.modmenu_version}")
+    implementation "maven.modrinth:mOgUt4GM:zztVUZrE"
+    implementation "maven.modrinth:1eAoo2KR:RtfTksv4"
 }
 
+repositories {
+    maven {
+        name 'Xander Maven'
+        url 'https://maven.isxander.dev/releases'
+    }
+    maven {
+        name = "Terraformers"
+        url = "https://maven.terraformersmc.com/"
+    }
+    maven {
+        url = "https://api.modrinth.com/maven"
+    }
+}
 loom {
     def aw = project(':common').file("src/main/resources/${mod_id}.accesswidener")
     if (aw.exists()) {

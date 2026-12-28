@@ -11,8 +11,9 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ResolvableProfile;
 import org.jetbrains.annotations.NotNull;
+import patoporo.patoporo.cet.client.config.CETConfigs;
 import patoporo.patoporo.cet.client.render.states.CustomAvatarRenderState;
-import patoporo.patoporo.cet.client.render.workers.context.RenderContext;
+import patoporo.patoporo.cet.client.render.context.RenderContext;
 import patoporo.patoporo.cet.client.render.workers.util.PoseManipulator;
 import patoporo.patoporo.cet.util.EnchantTableRenderStateDuck;
 
@@ -34,7 +35,7 @@ public class PlayerModelWorker extends ModelWorker{
         var duck = (EnchantTableRenderStateDuck) state;
         var item = duck.cet$getRenderContext().getItem();
 
-        return matchesRegex(item);
+        return CETConfigs.getInstance().isPlayerModelWorkerActive() && matchesRegex(item);
     }
 
     private boolean matchesRegex(@NotNull ItemStack item){

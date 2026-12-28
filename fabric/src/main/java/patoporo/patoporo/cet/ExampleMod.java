@@ -1,6 +1,8 @@
 package patoporo.patoporo.cet;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
+import patoporo.patoporo.cet.client.config.ConfigManager;
 
 public class ExampleMod implements ModInitializer {
 
@@ -10,7 +12,6 @@ public class ExampleMod implements ModInitializer {
         // This method is invoked by the Fabric mod loader when it is ready
         // to load your mod. You can access Fabric and Common code in this
         // project.
-
         // Use Fabric to bootstrap the Common mod.
         CommonClass.init();
     }

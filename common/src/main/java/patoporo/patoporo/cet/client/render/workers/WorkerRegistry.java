@@ -15,44 +15,23 @@ import java.util.List;
 import java.util.function.Consumer;
 
 public class WorkerRegistry {
-    public static final SimpleItemWorker SIMPLE_ITEM_WORKER = new SimpleItemWorker();
-    public static final PlayerModelWorker PLAYER_MODEL_WORKER = new PlayerModelWorker();
-    public static final ModelWorker BOOK_MODEL_WORKER = new ModelWorker() {
-        @Override
-        public boolean shouldRenderBook() {
-            return true;
-        }
-
-        @Override
-        public void extractRenderState(EnchantTableRenderState state) {
-        }
-
-        @Override
-        public void render(EnchantTableRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
-        }
-    };
+    public static List<ModelWorker> workers;
+    public static final SimpleItemWorker SIMPLE_ITEM_WORKER;
+    public static final PlayerModelWorker PLAYER_MODEL_WORKER;
+    public static final VanillaBookWorker BOOK_MODEL_WORKER;
 
     public static @Nullable ModelWorker getWorker(EnchantTableRenderState state) {
-        var duck = (EnchantTableRenderStateDuck) state;
-        var context = duck.cet$getRenderContext();
-        var item = context.getItem();
-
-        if (item == null || item.isEmpty()) {
-            return null;
-        }
-        if (item.is(Items.BOOK)) {
-            return BOOK_MODEL_WORKER;
+        ModelWorker answer = null;
+        boolean foundWorker = false;
+        for (ModelWorker worker : workers) {
+            answer = !foundWorker && worker.isValid(state) ? worker : answer;
+            foundWorker = answer != null;
         }
 
-        if (PLAYER_MODEL_WORKER.isValid(state)) {
-            return PLAYER_MODEL_WORKER;
-        }
-
-        return SIMPLE_ITEM_WORKER;
+        return answer;
     }
 
-    private static final List<Consumer<BlockEntityRendererProvider.Context>> listeners = new ArrayList<>();
-
+    private static final List<Consumer<BlockEntityRendererProvider.Context>> listeners;
     public static void registerInitEvent(Consumer<BlockEntityRendererProvider.Context> listener){
         listeners.add(listener);
     }
@@ -63,6 +42,11 @@ public class WorkerRegistry {
     }
     static
     {
+        workers = new ArrayList<>();
+        listeners = new ArrayList<>();
         registerInitEvent(PlayerModelWorker::init);
+        PLAYER_MODEL_WORKER = new PlayerModelWorker();
+        BOOK_MODEL_WORKER = new VanillaBookWorker();
+        SIMPLE_ITEM_WORKER = new SimpleItemWorker();
     }
 }

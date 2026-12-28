@@ -1,4 +1,4 @@
-package patoporo.patoporo.cet.client.render.workers.context;
+package patoporo.patoporo.cet.client.render.context;
 
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
@@ -7,13 +7,15 @@ import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import patoporo.patoporo.cet.client.config.CETConfigs;
 
 public class RenderContext {
     private ItemStack item;
+    private ItemStack currency;
+
     private float rotation;
     private int light;
     public @Nullable EntityRenderState entityRenderState;
@@ -57,15 +59,21 @@ public class RenderContext {
     }
 
     public int getColor() {
-        if (!item.isEnchanted()) {
+        if (!item.isEnchanted() || !CETConfigs.getInstance().doEnchantedGlow()) {
             return 0;
         }
-        short cet$alpha = 255;
-        short cet$red = 158;
-        short cet$green = 164;
-        short cet$blue = 255;
+        if (!CETConfigs.getInstance().isGlowHaveColor()) {
+            return 0xFFFFFFFF;
+        }
 
-        return (cet$alpha << 24) | (cet$red << 16) | (cet$green << 8) | cet$blue;
+        return CETConfigs.getInstance().getGlowingEffectColor().getRGB();
     }
 
+    public ItemStack getCurrency() {
+        return currency;
+    }
+
+    public void setCurrency(ItemStack currency) {
+        this.currency = currency;
+    }
 }

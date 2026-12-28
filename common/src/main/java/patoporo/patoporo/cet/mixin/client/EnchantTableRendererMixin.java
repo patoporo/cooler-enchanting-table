@@ -14,8 +14,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import patoporo.patoporo.cet.client.config.CETConfigs;
 import patoporo.patoporo.cet.client.render.workers.WorkerRegistry;
-import patoporo.patoporo.cet.client.render.workers.context.RenderContext;
+import patoporo.patoporo.cet.client.render.context.RenderContext;
 import patoporo.patoporo.cet.util.EnchantTableRenderStateDuck;
 import patoporo.patoporo.cet.util.ImplementedContainer;
 import patoporo.patoporo.cet.util.WeirdClassToPreventNeoForgeFromCrashing;
@@ -58,14 +59,12 @@ public class EnchantTableRendererMixin {
         cancellable = true)
     private void cet$swapItem(EnchantTableRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera, CallbackInfo ci){
         var worker = WorkerRegistry.getWorker(state); // WorkerRegistry.SIMPLE_ITEM_WORKER;
+        worker = worker == null && CETConfigs.getInstance().renderBookByDefault() ? WorkerRegistry.BOOK_MODEL_WORKER : worker;
         if (worker == null) {
             ci.cancel();
             return;
         }
 
-        if (worker == WorkerRegistry.BOOK_MODEL_WORKER){
-            return;
-        }
         worker.render(state, poseStack, submitNodeCollector, camera);
 
         if (worker.shouldRenderBook()){

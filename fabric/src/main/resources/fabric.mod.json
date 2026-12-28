@@ -8,8 +8,7 @@
         "${mod_author}"
     ],
     "contact": {
-        "homepage": "https://fabricmc.net/",
-        "sources": "https://github.com/FabricMC/fabric-example-mod"
+        "sources": "https://github.com/patoporo/cooler-enchanting-table/"
     },
     "license": "${license}",
     "icon": "${mod_id}.png",
@@ -17,6 +16,12 @@
     "entrypoints": {
         "main": [
             "patoporo.patoporo.cet.ExampleMod"
+        ],
+        "client": [
+            "patoporo.patoporo.cet.CETFabricClient"
+        ],
+        "modmenu":[
+            "patoporo.patoporo.cet.config.ModMenuIntegration"
         ]
     },
     "mixins": [
@@ -29,7 +34,9 @@
         "fabricloader": ">=${fabric_loader_version}",
         "fabric-api": "*",
         "minecraft": "~${minecraft_version}",
-        "java": ">=${java_version}"
+        "java": ">=${java_version}",
+        "yet_another_config_lib_v3": ">=${yacl_version_fabric}",
+        "modmenu": ">=${modmenu_version}"
     },
     "suggests": {
         "another-mod": "*"

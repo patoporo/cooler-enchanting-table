@@ -4,12 +4,18 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.state.EnchantTableRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import patoporo.patoporo.cet.client.config.CETConfigs;
 import patoporo.patoporo.cet.util.EnchantTableRenderStateDuck;
-import patoporo.patoporo.cet.util.ImplementedContainer;
-import patoporo.patoporo.cet.client.render.workers.context.RenderContext;
+import patoporo.patoporo.cet.client.render.context.RenderContext;
 
 public abstract class ModelWorker {
+    protected ModelWorker(){
+        WorkerRegistry.workers.add(this);
+    }
 
+    public boolean isValid(EnchantTableRenderState state){
+        return false;
+    }
     public void extractRenderState(EnchantTableRenderState state) {
         EnchantTableRenderStateDuck duck = (EnchantTableRenderStateDuck) (Object) state;
         var context = duck.cet$getRenderContext();
@@ -32,7 +38,7 @@ public abstract class ModelWorker {
     }
 
     public boolean shouldRenderBook(){
-        return false;
+        return CETConfigs.getInstance().renderBookByDefault();
     }
 
 

@@ -12,6 +12,8 @@ public interface EnchantmentMenuAccessor {
     @Accessor("enchantSlots")
     void cet$setEnchantmentSlots(Container container);
 
-
+    @Mutable
+    @Accessor("enchantSlots")
+    Container cet$getEnchantmentSlots();
 }
 
